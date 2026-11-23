@@ -1,0 +1,17 @@
+Leetcode 386
+
+class Solution {
+public:
+    vector<int> lexicalOrder(int n) {
+        vector<int> res;
+        for (int i=1; i<=n; i++) {
+            res.push_back(i);
+        }
+        vector<string> f;
+        for (auto it: res) f.push_back(to_string(it));
+        sort(f.begin(), f.end());
+        res.clear();
+        for (auto it: f) res.push_back(stoi(it));
+        return res;
+    }
+};
