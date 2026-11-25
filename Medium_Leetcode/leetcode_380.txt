@@ -1,0 +1,43 @@
+Leetcode 380
+
+class RandomizedSet {
+public:
+    vector<int> st;
+    RandomizedSet() {
+        
+    }
+    
+    bool insert(int val) {
+        for (int i=0; i<st.size(); i++) {
+            if (val==st[i]) {
+                return false;
+            }
+        }
+        st.push_back(val);
+        return true;
+    }
+    
+    bool remove(int val) {
+        for (int i=0; i<st.size(); i++) {
+            if (val==st[i]) {
+                st.erase(st.begin()+i);
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    int getRandom() {
+        int n=st.size();
+        int el=st[rand()%n];
+        return el;
+    }
+};
+
+/**
+ * Your RandomizedSet object will be instantiated and called as such:
+ * RandomizedSet* obj = new RandomizedSet();
+ * bool param_1 = obj->insert(val);
+ * bool param_2 = obj->remove(val);
+ * int param_3 = obj->getRandom();
+ */
