@@ -1,0 +1,36 @@
+Leetcode 676
+
+class MagicDictionary {
+public:
+    unordered_map<string, int> mpp;
+    MagicDictionary() {
+        
+    }
+    
+    void buildDict(vector<string> dictionary) {
+        for (auto it: dictionary) {
+            mpp.insert({it, 1});
+        }
+    }
+    
+    bool search(string searchWord) {
+        int n=searchWord.size();
+        string temp;
+        for (int i=0; i<n; i++) {
+            temp=searchWord;
+            for (int j=0; j<26; j++) {
+                char c='a'+j;
+                temp[i]=c;
+                if (temp!=searchWord && mpp.find(temp)!=mpp.end()) return true;
+            }
+        }
+        return false;
+    }
+};
+
+/**
+ * Your MagicDictionary object will be instantiated and called as such:
+ * MagicDictionary* obj = new MagicDictionary();
+ * obj->buildDict(dictionary);
+ * bool param_2 = obj->search(searchWord);
+ */
