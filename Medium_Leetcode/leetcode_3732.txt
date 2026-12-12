@@ -1,0 +1,13 @@
+Leetcode 3732
+
+using ll=long long;
+class Solution {
+public:
+    long long maxProduct(vector<int>& nums) {
+        sort(nums.begin(), nums.end(), [](const int& a, const int& b)  {
+            return abs(a)>abs(b);
+        });
+        ll pro=llabs((ll)nums[0]*(ll)nums[1]);
+        return 1e5*pro;
+    }
+};
