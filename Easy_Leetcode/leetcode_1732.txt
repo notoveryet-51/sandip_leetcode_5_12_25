@@ -1,0 +1,14 @@
+Leetcode 1732
+
+class Solution {
+public:
+    int largestAltitude(vector<int>& gain) {
+        int maxLen=0;
+        int currLen=0;
+        for (auto it: gain) {
+            currLen+=it;
+            maxLen=max(maxLen, currLen);
+        }
+        return maxLen;
+    }
+};
