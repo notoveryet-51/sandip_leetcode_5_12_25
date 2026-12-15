@@ -1,0 +1,48 @@
+Leetcode 1992
+
+class Solution {
+public:
+    vector<vector<int>> findFarmland(vector<vector<int>>& land) {
+        int m = land.size();
+        int n = land[0].size();
+        vector<vector<int>> result;
+        
+        // 4-directional movement: up, down, left, right
+        int dirs[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        
+        for (int r = 0; r < m; ++r) {
+            for (int c = 0; c < n; ++c) {
+                // Found an unvisited farmland cell -> new connected component
+                if (land[r][c] == 1) {
+                    int r1 = r, c1 = c;
+                    int r2 = r, c2 = c;
+                    
+                    queue<pair<int, int>> q;
+                    q.push({r, c});
+                    land[r][c] = 0; // Mark visited in-place
+                    
+                    while (!q.empty()) {
+                        auto [currR, currC] = q.front();
+                        q.pop();
+                        
+                        // Track bottom-right corner
+                        r2 = max(r2, currR);
+                        c2 = max(c2, currC);
+                        
+                        for (auto& d : dirs) {
+                            int nr = currR + d[0];
+                            int nc = currC + d[1];
+                            
+                            if (nr >= 0 && nr < m && nc >= 0 && nc < n && land[nr][nc] == 1) {
+                                land[nr][nc] = 0; // Mark visited BEFORE pushing
+                                q.push({nr, nc});
+                            }
+                        }
+                    }
+                    result.push_back({r1, c1, r2, c2});
+                }
+            }
+        }
+        return result;
+    }
+};
