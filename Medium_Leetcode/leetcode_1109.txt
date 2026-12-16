@@ -1,0 +1,13 @@
+Leetcode 1109
+
+class Solution {
+public:
+    vector<int> corpFlightBookings(vector<vector<int>>& bookings, int n) {
+        vector<int> vec(n, 0);
+        for (auto it: bookings) {
+            int a=it[0]-1, b=it[1]-1;
+            for (int i=a; i<=b; i++) vec[i]+=it[2];
+        }
+        return vec;
+    }
+};
