@@ -1,0 +1,22 @@
+Leetcode 1314
+
+class Solution {
+public:
+    vector<vector<int>> matrixBlockSum(vector<vector<int>>& mat, int k) {
+        int row=mat.size();
+        int col=mat[0].size();
+        vector<vector<int>> res(row, vector<int> (col, 0));
+        for (int i=0; i<row; i++) {
+            for (int j=0; j<col; j++) {
+                int sum=0;
+                for (int l=i-k; l<=i+k; l++) {
+                    for (int m=j-k; m<=j+k; m++) {
+                        if (l>=0 && l<row && m>=0 && m<col) sum+=mat[l][m];
+                    }
+                }
+                res[i][j]=sum;
+            }
+        }
+        return res;
+    }
+};
