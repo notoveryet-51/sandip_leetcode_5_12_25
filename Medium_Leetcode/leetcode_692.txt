@@ -1,0 +1,23 @@
+Leetcode 692
+
+class Solution {
+public:
+    vector<string> topKFrequent(vector<string>& words, int k) {
+        int n=words.size();
+        unordered_map<string, int> mp;
+        for (auto it: words) mp[it]++;
+        vector<pair<int, string>> vec;
+        for (auto it: mp) {
+            vec.push_back({it.second, it.first});
+        }
+        sort(vec.begin(), vec.end(), [](auto &a, auto &b) {
+            if (a.first!=b.first) return a>b;
+            return a<b;
+        });
+        vector<string> res; int c=0;
+        while (k--) {
+            res.push_back(vec[c++].second);
+        }
+        return res;
+    }
+};
