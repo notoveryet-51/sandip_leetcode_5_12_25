@@ -1,0 +1,29 @@
+Leetcode 2559
+
+class Solution {
+public:
+    bool vowelCheck(char c) {
+        if (c=='a' || c=='e' || c=='i' || c=='o' || c=='u') return true;
+        return false;
+    }
+    vector<int> vowelStrings(vector<string>& words, vector<vector<int>>& q) {
+        int n=words.size();
+        vector<int> pref(n, 0), res;
+        for (int i=0; i<n; i++) {
+            if (vowelCheck(words[i][0]) && vowelCheck(words[i][words[i].size()-1])) pref[i]=1;
+        }
+        for (int i=1; i<n; i++) {
+            pref[i]=pref[i-1]+pref[i];
+        }
+        for (int i=0; i<q.size(); i++) {
+            int l=q[i][0], r=q[i][1];
+            if (l-1<0) res.push_back(pref[r]);
+            else if (l==r) {
+                if (vowelCheck(words[l][0]) && vowelCheck(words[l][words[l].size()-1])) res.push_back(1);
+                else res.push_back(0);
+            }
+            else res.push_back(pref[r]-pref[l-1]);
+        }
+        return res;
+    }
+};
